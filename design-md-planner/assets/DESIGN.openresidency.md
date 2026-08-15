@@ -1,27 +1,23 @@
 ---
 tokens:
   colors:
-    neutral:
-      0: "#FFFFFF"
-      50: "#F9F7F3"
-      100: "#F0EBE3"
-      200: "#E8E1D5"
-      300: "#D4C89A"
-      400: "#C9BBDB"
-      500: "#A89968"
-      600: "#8B7D5B"
-      700: "#6B6244"
-      800: "#4A453A"
-      900: "#2B2622"
-    accent:
-      light: "#C9BBDB"
-      dark: "#8B7D5B"
+    ground:
+      page: "#181B1B"
+      recessed: "#141616"
+      raised: "#1D2121"
+    line:
+      hairline: "#3E4040"
+    ink:
+      primary: "#FFFFFF"
+      muted: "#848482"
+    signal:
+      base: "#D32D26"
   typography:
     font-family:
-      serif: "'Crimson Text', 'Garamond', 'Georgia', serif"
-      sans: "'Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', sans-serif"
+      grotesque: "'Neue Haas Grotesk', 'Helvetica Now', 'Archivo', -apple-system, sans-serif"
+      mono: "'IBM Plex Mono', 'JetBrains Mono', ui-monospace, monospace"
     font-size:
-      xs: "12px"
+      label: "11px"
       sm: "14px"
       base: "16px"
       lg: "18px"
@@ -30,21 +26,18 @@ tokens:
       3xl: "48px"
       4xl: "64px"
     line-height:
-      tight: "1.2"
+      tight: "1.1"
+      snug: "1.25"
       normal: "1.5"
-      relaxed: "1.8"
-      editorial: "1.9"
+      relaxed: "1.7"
     font-weight:
-      light: "300"
       regular: "400"
-      medium: "500"
-      semibold: "600"
       bold: "700"
+      mono-medium: "500"
     letter-spacing:
       tight: "-0.02em"
       normal: "0"
-      wide: "0.04em"
-      wider: "0.08em"
+      label: "0.14em"
   layout:
     max-width: "1200px"
     container-padding: "48px"
@@ -61,71 +54,92 @@ tokens:
   border:
     radius: "0"
     width: "1px"
-    color: "#E8E1D5"
-  elevation:
-    shadow-subtle: "0 2px 8px rgba(43, 38, 34, 0.04)"
-    shadow-light: "0 4px 12px rgba(43, 38, 34, 0.08)"
-    shadow-medium: "0 8px 24px rgba(43, 38, 34, 0.12)"
+    color: "#3E4040"
   motion:
     duration-fast: "150ms"
     duration-normal: "300ms"
-    duration-slow: "500ms"
     easing: "cubic-bezier(0.4, 0, 0.2, 1)"
 ---
 
 # Open Residency Design System
 
+> **Provenance.** Colours in this file were sampled directly from screen captures of
+> openresidency.com (2026-08-14), not transcribed from a spec. Where a value is
+> inferred rather than measured it is marked **[unverified]**. An earlier revision of
+> this document described a warm cream, serif-led, light-mode system with three shadow
+> levels; none of that appears on the live site and all of it has been removed.
+
 ## Overview
 
-**Aesthetic Direction:** Editorial Minimalism
+**Aesthetic Direction:** Swiss discipline in a dark register
 
-A design language rooted in refined restraint. Open Residency prioritizes content over decoration, typography over graphics, and breathing room over density. The system draws from editorial design principles—where every element serves clarity and elegance emerges from constraint, not embellishment.
+Open Residency is near-black, typographically severe, and almost entirely undecorated. Hierarchy comes from scale, position, and rule-work — never from colour, and never from effects. A single signal red carries every moment of value in the interface, and nothing else competes with it.
 
 **Core Values:**
-- **Typography as primary language** — carefully chosen typefaces carry the visual hierarchy and emotional tone
-- **Generous whitespace** — breathing room creates sophistication and guides attention
-- **Warmth through restraint** — a muted, warm neutral palette that feels lived-in and intentional
-- **No decoration without purpose** — every visual element must justify its presence
-- **Hierarchy through scale and weight** — not color or fancy effects
+- **Restraint as the whole point** — the interface recedes so that guests, episodes, and offers carry the page
+- **One signal, one job** — the red means *this is the thing worth acting on*, and appears nowhere else
+- **Rules, not shadows** — every separation in the system is a 1px hairline
+- **Apparatus in monospace** — navigation, section numbers, and metadata are uppercase mono; prose is grotesque
+- **Zero radius, everywhere** — sharp corners are a fixed property, not a preference
 
-**Tradeoff:** This direction prioritizes elegance and timelessness over visual drama. It works best for content-driven products where the user's content, not the interface, should shine. Not ideal for products requiring immediate visual excitement or heavy gamification.
+**Tradeoff:** This direction gives up warmth, approachability, and any capacity for delight. It reads as authoritative and slightly severe — correct for a show about operators talking shop, wrong for anything that needs to feel welcoming on first contact. It also demands absolute alignment discipline: a dark Swiss layout with sloppy margins looks broken in a way a soft, rounded one does not.
 
 ---
 
 ## Colors
 
-**Philosophy:** The palette is built around warm, muted neutrals anchored to natural materials—aged paper, weathered stone, warm linen. This avoids the cold sterility of pure grays while resisting the trendiness of saturated pastels.
+**Philosophy:** A near-black ground carrying a faint *cool* cast, with exactly one saturated colour in the entire system.
 
-### Neutral Palette
+The grounds sit at hue **197°** in OKLCH with chroma around `0.003–0.005` — barely tinted, but decisively not neutral grey, and importantly **not navy**. Blue-tinted darks (`slate-900`, `#0F172A` and relatives) are the most common failure mode in dark interfaces; this system avoids it by tinting toward cyan instead.
 
-The primary palette consists of a single, carefully calibrated neutral ramp in OKLCH space, tinted warm throughout.
+The signal red sits at hue **28°**, almost exactly opposite the grounds on the hue wheel. That near-complementary relationship is why `#D32D26` reads as hot as it does here — the same red on a warm ground would be far quieter.
+
+### Palette
 
 | Role | Token | Hex | Usage |
 |------|-------|-----|-------|
-| **Background (light)** | `neutral-0` | `#FFFFFF` | Page backgrounds, cards, input fields on light theme |
-| **Subdue** | `neutral-50` | `#F9F7F3` | Subtle section dividers, empty states, light interactive states |
-| **Border** | `neutral-100` | `#F0EBE3` | Dividing lines, input borders, subtle visual separation |
-| **Pale** | `neutral-200` | `#E8E1D5` | Disabled states, placeholder text, very light UI elements |
-| **Warm Accent** | `neutral-300` | `#D4C89A` | Primary accent; use sparingly for links, highlights, key CTAs |
-| **Lavender Accent** | `neutral-400` | `#C9BBDB` | Secondary accent for alternative states; creates subtle warmth |
-| **Muted Text** | `neutral-500` | `#A89968` | Secondary text, captions, supporting copy |
-| **Body Text** | `neutral-700` | `#6B6244` | Primary paragraph text on light backgrounds |
-| **Heading Text** | `neutral-800` | `#4A453A` | Primary headings, emphasis |
-| **Background (dark)** | `neutral-900` | `#2B2622` | Dark theme backgrounds; use entire ramp inverted |
+| **Page ground** | `ground-page` | `#181B1B` | The default page background |
+| **Recessed** | `ground-recessed` | `#141616` | Card and panel interiors — *darker* than the page, not lighter |
+| **Raised** | `ground-raised` | `#1D2121` | Rare lifted regions; the only surface above page level |
+| **Hairline** | `line-hairline` | `#3E4040` | Every border and rule in the system **[unverified — sampled from an antialiased edge, confirm against CSS]** |
+| **Ink** | `ink-primary` | `#FFFFFF` | Headings and body copy |
+| **Muted ink** | `ink-muted` | `#848482` | Metadata, secondary lines, disabled states |
+| **Signal** | `signal-base` | `#D32D26` | Offer values, the menu tick, section rules — nothing else |
 
-### Accent Usage
+### Signal Discipline
 
-- **`accent-light` (#C9BBDB):** Links, hover states on primary actions, active tabs
-- **`accent-dark` (#8B7D5B):** Focus rings, dark theme text, emphasis in editorial contexts
+`#D32D26` was measured identically at three unrelated locations: the menu tick mark, the rule beneath a section title, and every partner's offer value (`30% off`, `1 month of Pro free`). One exact value, three uses, one meaning — **this is the thing of value**.
 
-**No secondary colors.** The entire system runs on variations and combinations of this single warm neutral ramp. This discipline forces clear hierarchy and prevents visual noise.
+It covers well under 5% of any page. That scarcity is the reason it works, and it is the single easiest property of this system to destroy: the moment the red appears on a heading, a hover state, and a chart series, it stops meaning anything.
+
+**No secondary accent exists.** Emphasis is carried by weight, scale, and space.
 
 ### Contrast & Accessibility
 
-- Body text (`neutral-700` on `neutral-0`): **13.8:1** ✓ AAA
-- Secondary text (`neutral-500` on `neutral-0`): **6.2:1** ✓ AA
-- Accent (`accent-light` on `neutral-0`): **4.8:1** ✓ AA (link text)
-- All focus states use `neutral-700` or `accent-dark` for minimum **4.5:1** compliance
+Computed from the sampled values, not asserted:
+
+| Pair | Ratio | Verdict |
+|------|-------|---------|
+| `ink-primary` on `ground-page` | **17.33:1** | ✓ AAA |
+| `ink-muted` on `ground-page` | **4.63:1** | ✓ AA normal · ✗ AAA |
+| `signal-base` on `ground-page` | **3.44:1** | ✗ **fails AA for normal text** · passes AA Large |
+| `signal-base` on `ground-recessed` | **3.61:1** | ✗ **fails AA for normal text** · passes AA Large |
+| `signal-base` on `ground-raised` | **3.23:1** | ✗ **fails AA for normal text** · passes AA Large |
+
+Three consequences worth writing down:
+
+- **The signal fails AA at body sizes on every ground in this system.** At 3.2–3.6:1 it clears only the AA Large threshold (3:1), which applies to text at 24px or at 18.66px bold. The partner offer values on the live site — `30% off`, `1 month of Pro free` — are set well below that and therefore do not meet AA today. This is a real accessibility defect in the shipped site, not a documentation nit.
+
+  Two ways out, and they are a genuine choice rather than a fix I can make unilaterally:
+
+  1. **Restrict the signal to large text only.** Keep `#D32D26` exactly as it is, and set anything wearing it at ≥24px. Preserves the brand colour precisely; forces a layout change on the Partners page.
+  2. **Add a text-safe tint of the same hue.** `#D75A4D` — `oklch(0.624 0.160 28.3)`, the same hue angle, lightened until it clears — measures 4.51:1 on the page ground and 4.72:1 on recessed. Preserves the layout; introduces a second red, which cuts against the one-signal discipline this system otherwise holds perfectly.
+
+  Option 1 is more faithful to the direction. Option 2 is less disruptive. Neither is chosen here.
+
+- **`ink-muted` has no margin either.** At 4.63:1 it passes AA for normal text by 0.13. Any future darkening of the muted grey, or any use of it on `ground-raised`, drops it below the line.
+
+- **`ink-primary` is pure `#FFFFFF`.** This is what the site actually ships, and it is recorded here as measured. It is also the one value in this palette worth reconsidering: pure white on near-black produces halation at body sizes, and dropping to roughly `#F2F4F4` would reduce eye strain across long reading passages at no perceptible loss of contrast. Flagged, not changed.
 
 ---
 
@@ -133,53 +147,40 @@ The primary palette consists of a single, carefully calibrated neutral ramp in O
 
 ### Typeface Pairing
 
-**Serif (Editorial) — Crimson Text**
-- Classification: Modern serif, high readability
-- Usage: Display headlines (24px and above), article text, pull quotes
-- Rationale: Crimson Text carries editorial authority and warmth. It's drawn from a humanist serif family—proportions feel generous, not severe. Used prominently, it signals content-driven design.
+**Grotesque (voice) — a neutral grotesque with real character [unverified]**
+- Classification: Neo-grotesque sans
+- Usage: Display headlines, body copy, everything that talks
+- Rationale: The site's display face is a tightly-set neo-grotesque with a high x-height and near-vertical terminals — the Neue Haas Grotesk / Helvetica Now family, or a close relative. **The exact face has not been confirmed from the site's CSS; it was identified visually from screen captures.** `Archivo` is the closest open-licensed substitute and is listed as the fallback.
 
-**Sans-Serif (Functional) — Inter**
-- Classification: Geometric humanist, neutral functionality
-- Usage: UI labels, navigation, metadata, small text (12–16px)
-- Rationale: Inter steps back from the story, letting content breathe. It pairs comfortably with serif and works at all weights without becoming jarring.
+**Monospace (apparatus) — mono, uppercase, widely tracked**
+- Classification: Monospace
+- Usage: Navigation, section numbers, metadata labels, codes
+- Rationale: This is the system's most recognisable move. `PODCASTS`, `AI ONBOARD`, `01 · THE MISSION`, `PREV.`, `USE CODE OPENRESIDENCY` are all set in uppercase mono at roughly 11px with heavy tracking. It separates apparatus from voice by *classification* rather than by size alone, which is why the hierarchy survives at small sizes.
+
+There is **no serif anywhere in this system.** An earlier revision of this document specified Crimson Text for display and body; that is not what the site uses.
 
 ### Type Scale
 
-Built on a **1.5x modular scale**, rooted in `16px` base.
+**[unverified]** — sizes below are estimated from screen captures at known viewport width and have not been read from the site's CSS. Treat as approximate until confirmed.
 
-| Size | px | Token | Line Height | Usage |
-|------|----|----|-------------|-------|
-| **Display XL** | 64 | `text-4xl` | 1.2 | Page titles, hero statements |
-| **Display L** | 48 | `text-3xl` | 1.2 | Section headers, announcements |
-| **Display** | 32 | `text-2xl` | 1.3 | Primary headers, feature titles |
-| **Heading** | 24 | `text-xl` | 1.4 | Subheadings, section breaks |
-| **Large** | 18 | `text-lg` | 1.5 | Prominent body copy, introductions |
-| **Base** | 16 | `text-base` | 1.5 | Primary paragraph text |
-| **Small** | 14 | `text-sm` | 1.6 | Secondary text, captions |
-| **XSmall** | 12 | `text-xs` | 1.6 | Metadata, timestamps, fine print |
+| Size | px | Line Height | Tracking | Usage |
+|------|----|-------------|----------|-------|
+| **Display XL** | 64 | 1.1 | −0.02em | Page titles (`About`, `Partners`) |
+| **Display L** | 48 | 1.1 | −0.02em | Section openers |
+| **Display** | 32 | 1.25 | −0.02em | Statement copy, partner names |
+| **Heading** | 24 | 1.25 | −0.02em | Subheadings |
+| **Large** | 18 | 1.5 | 0 | Lead paragraphs |
+| **Base** | 16 | 1.5 | 0 | Body copy |
+| **Small** | 14 | 1.7 | 0 | Secondary copy, descriptions |
+| **Label** | 11 | 1.3 | **+0.14em** | Uppercase mono apparatus |
 
-### Weight & Tracking Strategy
+### Weight Strategy
 
-**Serif (Crimson Text):**
-- Display (64–48px): Light (300), default tracking
-- Headings (32–24px): Regular (400), tight tracking (-0.02em)
-- Body (16px+): Regular (400), normal tracking
-- Note: Never bold serif for emphasis; use size or italic instead
+Three weights total: **grotesque 400 and 700, mono 500.**
 
-**Sans (Inter):**
-- Labels/UI: Medium (500), normal tracking
-- Navigation: Regular (400), normal tracking  
-- Captions: Regular (400), wide tracking (+0.04em) for sophistication
-- Fine print: Regular (400), wide tracking (+0.04em) for legibility
+The gap between 400 and 700 is wide enough to read as a decision. The previous revision of this file declared five weights (300/400/500/600/700), which is the signature of a scale nobody pruned — intermediate weights get chosen by accident and the hierarchy blurs.
 
-### Line Height & Spacing
-
-| Context | Line Height | Rationale |
-|---------|-------------|-----------|
-| **Headings** | 1.2 | Tight, commanding presence |
-| **Body (serif)** | 1.8–1.9 (editorial) | Generous, readable, elegant |
-| **Body (sans)** | 1.5–1.6 | Functional, breathes without excess |
-| **Captions** | 1.6 | Slightly open for readability at small size |
+Tracking varies with size: negative above 24px, zero at body sizes, strongly positive on uppercase labels. Uppercase at 11px is unreadable without `+0.14em`.
 
 ---
 
@@ -187,10 +188,16 @@ Built on a **1.5x modular scale**, rooted in `16px` base.
 
 ### Grid & Container
 
-- **Max-width:** 1200px (for article/editorial contexts)
+- **Max-width:** 1200px
 - **Container padding:** 48px (desktop), 24px (tablet), 16px (mobile)
 - **Column gutter:** 32px
-- **Baseline unit:** 8px (all spacing multiples of 8)
+- **Baseline unit:** 8px
+
+### Asymmetric Rail
+
+The signature layout is a narrow left rail carrying apparatus — the menu, section numbers, category labels — against a wide right column carrying content. It is visible on the About page (`01 · THE MISSION` / `02 · THE HOST`) and the Partners page (nav rail / partner cards).
+
+This is asymmetric placement within a symmetric grid, which is the Swiss move proper. It also does real work: a reader can scan the rail alone to navigate.
 
 ### Spacing Scale
 
@@ -198,53 +205,44 @@ All spacing follows multiples of **8px**:
 
 | Token | px | Usage |
 |-------|----|----|
-| `spacing-xs` | 8 | Micro spacing (text to icon, tight components) |
-| `spacing-sm` | 16 | Inline spacing (text-icon pairs, button padding) |
-| `spacing-md` | 24 | Component padding, section separators |
-| `spacing-lg` | 32 | Larger component gaps, section margins |
-| `spacing-xl` | 48 | Major section breaks, page padding |
-| `spacing-2xl` | 64 | Large visual breaks, hero sections |
-| `spacing-3xl` | 96 | Extra-large rhythm, breathing room between major sections |
+| `spacing-xs` | 8 | Micro spacing |
+| `spacing-sm` | 16 | Inline spacing, button padding |
+| `spacing-md` | 24 | Component padding |
+| `spacing-lg` | 32 | Component gaps |
+| `spacing-xl` | 48 | Section breaks, page padding |
+| `spacing-2xl` | 64 | Large visual breaks |
+| `spacing-3xl` | 96 | Rhythm between major sections |
 
 ### Whitespace Philosophy
 
-Open Residency *celebrates* whitespace. It is not wasted space—it is the canvas. 
+Whitespace here is *negative space in a dark field*, which behaves differently from whitespace on paper: dark grounds make gaps read as larger than they measure. The site exploits this — the About page runs a single column of text against roughly half a screen of empty ground.
 
 - **Minimum 48px** between distinct sections
-- **Minimum 32px** between UI groups or components
-- **Minimum 16px** of breathing room around interactive elements
-- Larger whitespace around photography or featured content
+- **Minimum 32px** between UI groups
+- **Minimum 16px** around interactive elements
 
 ---
 
 ## Elevation & Depth
 
-No drop shadows. Instead, borders and layering create structure.
+**There are no shadows in this system.** Not on cards, not on modals, not on hover.
 
-### Border Treatment
+Depth is conveyed by two devices only:
 
-- **Width:** 1px (all borders)
-- **Color:** `neutral-200` (#E8E1D5)
-- **Radius:** 0 (sharp corners emphasize editorial clarity)
-- **Use:** Separate content regions, contain inputs, frame important elements
+1. **The 1px hairline** (`#3E4040`) — every card, every section rule, every separation
+2. **A tonal step** — `ground-recessed` (`#141616`) sits *beneath* the page ground rather than above it, so panels read as inset rather than floating
 
-### Subtle Shadow (Optional, Rare)
+The inversion is worth noting explicitly, because it is counter to the usual convention: on this site a card is **darker** than the page it sits on. Lifting a panel with a lighter fill would break the register.
 
-For rare cases requiring depth (floating dialogs, tooltips):
-
-| Level | Shadow | Usage |
-|-------|--------|-------|
-| **Subtle** | `0 2px 8px rgba(43, 38, 34, 0.04)` | Floating labels, light elevation |
-| **Light** | `0 4px 12px rgba(43, 38, 34, 0.08)` | Modals, floating UI |
-| **Medium** | `0 8px 24px rgba(43, 38, 34, 0.12)` | Persistent floating panels |
-
-**Preference:** Use borders over shadows. Shadows add visual weight; borders are cleaner.
+A previous revision of this document specified three shadow levels (`0 2px 8px`, `0 4px 12px`, `0 8px 24px` at `rgba(43, 38, 34, …)`). None of them appear on the live site and they have been removed. If a genuinely floating layer is ever needed, use `ground-raised` with a hairline, not a shadow.
 
 ---
 
 ## Shapes
 
-**All corners are sharp (0 radius).** This decision reinforces the editorial, no-nonsense character. Sharp corners feel intentional and sophisticated in this context, avoiding the softness that dates quickly.
+**All corners are sharp (0 radius), without exception.**
+
+Borders are 1px solid `line-hairline` in every case. Cards are plain bordered rectangles; buttons are bordered rectangles; inputs are bordered rectangles. The `REACH OUT` control on the About page is a full-width bordered rectangle with a trailing arrow and no fill at all.
 
 ---
 
@@ -252,198 +250,56 @@ For rare cases requiring depth (floating dialogs, tooltips):
 
 ### Buttons
 
-**Primary Action**
-```
-- Background: `neutral-300` (#D4C89A)
-- Text: `neutral-900` (#2B2622), semibold (600)
-- Padding: 12px 24px (vertical × horizontal)
-- Border: none
-- Hover: Background darkens to `neutral-500` (#A89968)
-- Focus: 2px `neutral-700` outline, 2px offset
-- Type: Inter, 14px, semibold
-```
-
-**Secondary Action**
+**Primary Action** *(as observed on the About page)*
 ```
 - Background: transparent
-- Text: `neutral-800` (#4A453A), regular (400)
-- Border: 1px `neutral-300`
-- Padding: 12px 24px
-- Hover: Background becomes `neutral-50` (#F9F7F3)
-- Focus: 2px `neutral-700` outline
-- Type: Inter, 14px, regular
+- Border:     1px solid `line-hairline` (#3E4040)
+- Text:       `ink-primary` (#FFFFFF), mono, uppercase, +0.14em
+- Padding:    24px 32px
+- Affordance: trailing → arrow, right-aligned
+- Radius:     0
 ```
 
-**Text Link**
+The primary action is **outlined, not filled.** No filled button appears anywhere on the site.
+
+**Signal Link** *(offer values on the Partners page)*
 ```
-- Color: `accent-light` (#C9BBDB)
-- Underline: none
-- Hover: Text color becomes `neutral-500` (#A89968), underline appears
-- Type: inherit + `accent-light` color
+- Text:  `signal-base` (#D32D26), grotesque, 400
+- Size:  24px, or 18.66px bold — below that the signal fails AA on every ground
+- Never underlined; the colour is the affordance
 ```
 
-### Form Elements
+As shipped, these are set below that threshold and do not meet AA. See *Contrast & Accessibility* for the two options.
 
-**Input Fields**
+### Cards
+
 ```
-- Background: `neutral-0` (#FFFFFF)
-- Border: 1px `neutral-200` (#E8E1D5)
-- Border-radius: 0
-- Padding: 12px 16px
-- Type: Inter, 16px, regular
-- Placeholder: `neutral-500` (#A89968)
-- Focus: Border becomes `neutral-800`, outline 2px `neutral-800`
-- Error: Border becomes `neutral-700`, error text in `neutral-700`
+- Background: `ground-recessed` (#141616) — darker than the page
+- Border:     1px solid `line-hairline`
+- Padding:    32px
+- Radius:     0
+- Shadow:     none, at any state
 ```
 
-**Textarea**
-```
-- Same as input
-- Line-height: 1.6
-- Min-height: 120px
-- Resize: vertical only
-```
+Partner cards stack flush with a shared 1px edge rather than sitting in a gapped grid, so the group reads as a single ruled table.
 
-**Labels**
-```
-- Type: Inter, 14px, medium (500)
-- Color: `neutral-800` (#4A453A)
-- Margin-bottom: 8px
-- Required indicator: append "*" in `neutral-700`
-```
+### Section Label
 
-### Navigation
-
-**Primary Navigation (Header)**
 ```
-- Background: `neutral-0` (#FFFFFF) or transparent
-- Border-bottom: 1px `neutral-200`
-- Layout: flex, space-between, centered vertically
-- Padding: 24px 48px
-- Logo: Serif (Crimson Text), 18px, light (300), color `neutral-900`
-- Links: Inter, 12px, regular (400), color `neutral-800`
-- Link spacing: 32px between items
-- Link hover: color becomes `neutral-500`
-- Active link: color `neutral-800`, border-bottom 2px `neutral-300`
-```
-
-**Footer**
-```
-- Background: `neutral-50` (#F9F7F3)
-- Border-top: 1px `neutral-200`
-- Padding: 64px 48px
-- Layout: Two or three column grid
-- Text: Inter, 14px, `neutral-700`
-- Headings: Inter, 12px, medium (500), `neutral-800`, tracking +0.04em
-- Link color: `accent-light` (#C9BBDB), hover to `neutral-500`
-```
-
-### Cards & Containers
-
-**Article Card**
-```
-- Background: `neutral-0` (#FFFFFF)
-- Border: 1px `neutral-200`
-- Padding: 24px
-- Gap between image and content: 16px
-- Image: Full width within card, sharp corners
-- Title: Serif (Crimson Text), 24px, `neutral-900`
-- Metadata: Inter, 12px, `neutral-500`
-- Hover: subtle background shift to `neutral-50`
-```
-
-**Quote/Callout**
-```
-- Background: `neutral-50` (#F9F7F3)
-- Border-left: 4px `neutral-300`
-- Padding: 24px
-- Type: Serif (Crimson Text), 18px, italic
-- Color: `neutral-800` (#4A453A)
-- Attribution: Inter, 12px, `neutral-500`
+- Text:     `ink-muted` (#848482), mono, uppercase, 11px, +0.14em
+- Pattern:  numbered — `01 · THE MISSION`
+- Rule:     3px `signal-base` tick, or a full-width hairline beneath
 ```
 
 ---
 
 ## Do's and Don'ts
 
-### Do
-
-✓ **Use whitespace generously** — Every page should have plenty of breathing room. Whitespace is part of the design.
-
-✓ **Prioritize typography** — Let typeface weight, size, and color carry hierarchy. Reserve graphics for truly special moments.
-
-✓ **Use borders to structure** — Prefer 1px borders over shadows for clean, editorial separation.
-
-✓ **Stick to the neutral ramp** — The entire visual language comes from this single warm palette. Don't introduce new colors.
-
-✓ **Keep corners sharp** — 0 radius reinforces the intentional, sophisticated character.
-
-✓ **Scale type deliberately** — Use the modular scale strictly; every size has a purpose.
-
-✓ **Use warm accents sparingly** — The warm neutrals are the story; accent colors are emphasis only.
-
-✓ **Extend serif for headlines** — Crimson Text carries emotional weight; use it for large, important text.
-
-### Don't
-
-✗ **Don't use drop shadows** — Use borders instead. Shadows feel dated in this context.
-
-✗ **Don't add rounded corners** — Every curve cheapens the editorial clarity. 0 radius, always.
-
-✗ **Don't introduce new colors** — The neutral + accent ramp is complete. A third color breaks cohesion.
-
-✗ **Don't bold serif type** — Bold serif reads heavy and awkward. Use size or weight variation instead.
-
-✗ **Don't crowd the page** — Whitespace is a first-class design tool, not something to fill.
-
-✗ **Don't use illustrations or gradients** — These date quickly. Photography or plain color only.
-
-✗ **Don't mix more than two typefaces** — Serif + sans is enough. A third font causes visual chaos.
-
-✗ **Don't use sans-serif for display text** — Reserve Crimson Text (serif) for large, prominent text. Sans is for UI and metadata.
-
-✗ **Don't animate transitions** — Keep motion rare. When used: 300ms ease out, no more than 3 elements moving together.
-
----
-
-## Motion
-
-**Philosophy:** Restraint. Animation should be functional, not decorative.
-
-| Interaction | Duration | Easing | Distance |
-|-------------|----------|--------|----------|
-| **Button hover** | 150ms | ease-out | Subtle (color change, no scale) |
-| **Link underline reveal** | 300ms | ease-out | Slide from left, 100% width |
-| **Modal enter** | 300ms | ease-out | Fade-in (opacity 0 → 1) |
-| **Scroll reveal** | 500ms | ease-out | Fade + 16px slide up |
-| **Dropdown menu** | 150ms | ease-out | Opacity fade-in, no scale |
-
-**Default easing:** `cubic-bezier(0.4, 0, 0.2, 1)` (material standard ease-out)
-
-**Rule:** No more than one property animates per element. Color changes are fine; avoid simultaneous scale, rotation, and opacity shifts.
-
----
-
-## Implementation Notes
-
-1. **Dark Mode:** Invert the entire ramp—`neutral-0` becomes background, `neutral-900` becomes text. Accent colors remain the same. The warm quality persists because it's built into the palette, not just the light mode.
-
-2. **Accessibility First:** All contrast ratios meet WCAG AAA. Test early and often with real users and screen readers.
-
-3. **Web Fonts:** Load Crimson Text (weights: Light 300, Regular 400) and Inter (weights: Regular 400, Medium 500, Semibold 600) from Google Fonts or self-hosted.
-
-4. **CSS Variables:** Store all tokens as CSS custom properties (`--color-neutral-300`, `--font-serif`, etc.) for consistency and runtime theming.
-
-5. **Component States:** Every button, input, link must have `:hover`, `:focus`, `:active`, and `:disabled` states defined. See Components section for specifics.
-
-6. **Responsive Strategy:** Maintain the spacing scale across breakpoints. Reduce container padding on mobile (16px), but keep baseline proportions intact. Typography scales down by one size tier on mobile (e.g., `text-2xl` becomes `text-xl`).
-
----
-
-## Rationale
-
-This system is built on **editorial design principles**: the belief that content is primary, decoration is secondary, and elegance emerges from discipline, not embellishment. Every choice traces back to the Open Residency reference—warm, minimal, typography-first, intentional.
-
-The warm neutral palette avoids both the sterility of cool grays and the trendiness of saturated pastels. Crimson Text brings warmth and editorial authority to large text, while Inter provides reliable clarity for functional UI. Sharp corners reinforce intentionality. Generous whitespace creates sophistication.
-
-This is not a system designed for rapid experimentation or visual drama—it's built for timelessness, clarity, and elegance that doesn't feel forced.
+- **Do** keep `signal-base` under 5% of any page, doing one job: marking the thing of value.
+- **Don't** set the signal below 24px (or 18.66px bold) on any ground — it measures 3.2–3.6:1 and clears only AA Large.
+- **Do** make panels *darker* than their ground. Recessed, not floating.
+- **Don't** add a shadow to separate anything. Use the hairline.
+- **Do** set all apparatus in uppercase mono at `+0.14em`. It is the system's most identifiable property.
+- **Don't** introduce a serif. There isn't one on the site, and adding one changes the register entirely.
+- **Don't** add a second accent, or a hover state in a new hue. Emphasis comes from weight, scale, and space.
+- **Do** confirm the display typeface and the type scale against the site's CSS before treating either as settled — both are marked unverified above.
