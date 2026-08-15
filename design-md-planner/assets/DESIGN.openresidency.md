@@ -130,12 +130,9 @@ Three consequences worth writing down:
 
 - **The signal fails AA at body sizes on every ground in this system.** At 3.2–3.6:1 it clears only the AA Large threshold (3:1), which applies to text at 24px or at 18.66px bold. The partner offer values on the live site — `30% off`, `1 month of Pro free` — are set well below that and therefore do not meet AA today. This is a real accessibility defect in the shipped site, not a documentation nit.
 
-  Two ways out, and they are a genuine choice rather than a fix I can make unilaterally:
+  **Resolution: the signal is restricted to large text.** `#D32D26` is kept at its exact sampled value, and anything wearing it is set at **24px, or 18.66px bold** — the AA Large threshold it does clear. Any text below that size uses `ink-primary` or `ink-muted` and earns its emphasis through weight, position, or an adjacent rule.
 
-  1. **Restrict the signal to large text only.** Keep `#D32D26` exactly as it is, and set anything wearing it at ≥24px. Preserves the brand colour precisely; forces a layout change on the Partners page.
-  2. **Add a text-safe tint of the same hue.** `#D75A4D` — `oklch(0.624 0.160 28.3)`, the same hue angle, lightened until it clears — measures 4.51:1 on the page ground and 4.72:1 on recessed. Preserves the layout; introduces a second red, which cuts against the one-signal discipline this system otherwise holds perfectly.
-
-  Option 1 is more faithful to the direction. Option 2 is less disruptive. Neither is chosen here.
+  The alternative was considered and rejected: a lightened tint of the same hue, `#D75A4D` — `oklch(0.624 0.160 28.3)` — measures 4.51:1 on the page ground and 4.72:1 on recessed, and would have preserved the existing layout untouched. It was rejected because it introduces a second red. The one-signal discipline is the strongest property this system has; a second red erodes it permanently and invites a third, whereas the layout cost falls on a single page. **Do not reintroduce `#D75A4D` or any other tint of the signal hue.**
 
 - **`ink-muted` has no margin either.** At 4.63:1 it passes AA for normal text by 0.13. Any future darkening of the muted grey, or any use of it on `ground-raised`, drops it below the line.
 
@@ -269,7 +266,7 @@ The primary action is **outlined, not filled.** No filled button appears anywher
 - Never underlined; the colour is the affordance
 ```
 
-As shipped, these are set below that threshold and do not meet AA. See *Contrast & Accessibility* for the two options.
+As shipped, the Partners page sets these well below that threshold and does not meet AA. Bringing it into compliance means promoting the offer value to 24px — which makes it the largest element in the card, ahead of the partner name. That is the correct hierarchy anyway: the offer is what the reader is there for, and the current layout under-weights it. The supporting line (`Applied automatically`) stays at `ink-muted`, and the partner name drops to a mono label, so the card reads value-first.
 
 ### Cards
 
@@ -301,5 +298,5 @@ Partner cards stack flush with a shared 1px edge rather than sitting in a gapped
 - **Don't** add a shadow to separate anything. Use the hairline.
 - **Do** set all apparatus in uppercase mono at `+0.14em`. It is the system's most identifiable property.
 - **Don't** introduce a serif. There isn't one on the site, and adding one changes the register entirely.
-- **Don't** add a second accent, or a hover state in a new hue. Emphasis comes from weight, scale, and space.
+- **Don't** add a second accent, a hover state in a new hue, or a lightened tint of the signal to get around the contrast floor. The size rule is the remedy, not a second red.
 - **Do** confirm the display typeface and the type scale against the site's CSS before treating either as settled — both are marked unverified above.
