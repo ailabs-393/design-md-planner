@@ -1,4 +1,4 @@
-# Editorial Minimalism / Open Residency
+# Editorial Minimalism
 
 ## Quick Snapshot
 
@@ -30,14 +30,14 @@ A design language rooted in refined restraint. Prioritizes content over decorati
 **Primary:** Warm, muted neutrals built from a single ramp (OKLCH-based)
 
 ```
-#FFFFFF (backgrounds)
-#F9F7F3 → #F0EBE3 → #E8E1D5 (subtle separators)
+#FDFCFA (page background—off-white, never pure #FFFFFF)
+#F9F7F3 → #F0EBE3 → #E8E1D5 (surfaces and subtle separators)
 #D4C89A (warm accent—anchor to natural materials)
 #A89968 → #6B6244 → #4A453A (text progression)
 #2B2622 (dark text/emphasis)
 ```
 
-**Rationale:** Warm neutrals avoid cold sterility while resisting dated pastels. Palette evokes natural materials—aged paper, stone, linen. Single ramp forces discipline and creates visual cohesion.
+**Rationale:** Warm neutrals avoid cold sterility while resisting dated pastels. Palette evokes natural materials—aged paper, stone, linen. Single ramp forces discipline and creates visual cohesion. The page ground is `#FDFCFA` rather than pure white: uncoated stock never reflects neutral, and a trace of warmth at the base keeps the whole ramp reading as one material instead of a tint applied over a blank.
 
 ### Typography
 
@@ -122,7 +122,7 @@ A design language rooted in refined restraint. Prioritizes content over decorati
 
 ```yaml
 colors:
-  neutral-0: "#FFFFFF"
+  neutral-0: "#FDFCFA"
   neutral-50: "#F9F7F3"
   neutral-100: "#F0EBE3"
   neutral-200: "#E8E1D5"
