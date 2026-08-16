@@ -5,6 +5,7 @@ tokens:
       page: "#060B0E"
     ink:
       primary: "#F7F3F0"
+      muted: "#867D76"
     signal:
       base: "#E60012"
     alpha:
@@ -12,7 +13,6 @@ tokens:
       raised: "rgba(255, 255, 255, 0.20)"
       hairline: "rgba(255, 255, 255, 0.18)"
       hairline-strong: "rgba(255, 255, 255, 0.30)"
-      ink-muted: "rgba(247, 243, 240, 0.50)"
   typography:
     font-family:
       grotesque: "'Suisse BP Intl', 'Geist Sans', system-ui, sans-serif"
@@ -114,13 +114,17 @@ The system has exactly **one** solid ground colour. Every other surface is an al
 | **Hairline** | `rgba(255,255,255,0.18)` | `#333739` | Every border and rule, at 1px, radius 0 |
 | **Hairline strong** | `rgba(255,255,255,0.30)` | `#515456` | Emphasis rules |
 | **Ink** | `#F7F3F0` | — | Headings and body copy |
-| **Muted ink** | `rgba(247,243,240,0.50)` | `#7E7F7F` | Metadata, secondary lines — 20 occurrences |
+| **Muted ink** | `#867D76` | — | Metadata, secondary lines — 20 occurrences. Solid, not alpha — see below |
 | **Signal** | `#E60012` | — | Offer values, the menu tick, section rules — nothing else |
 
 Two consequences of the alpha model worth knowing:
 
 - **Surfaces stay correct over imagery.** Several pages run photography behind content; an alpha card composites over whatever is beneath it, where a hardcoded hex would band.
-- **The muted ink composites to a flat grey.** `#7E7F7F` has chroma `0.001` — the warm ink and the cool ground cancel almost exactly. Every deliberate tint in the palette is undone at the one value used for secondary text. It is very likely unintended, and setting muted ink as a solid warm value instead of a 50% overlay would restore it.
+- **Muted ink is the one deliberate exception to the alpha model.** The site ships it as `rgba(247,243,240,0.50)`, which composites to `#7E7F7F` — chroma `0.001`, a dead-neutral grey. The warm ink and the cool ground cancel almost exactly, so the single value carrying every piece of secondary text on the site is the one place where the temperature opposition collapses. That is a side effect of the overlay, not a decision.
+
+  **This system declares it solid: `#867D76`.** The value is derived, not picked — same OKLCH lightness as the composite it replaces (`0.596`, so nothing shifts in weight or apparent emphasis), at the ink's own hue of **60°**, with chroma `0.015`. The chroma is higher than `ink-primary`'s `0.006` because chroma has to taper at the light end of a ramp; a mid-lightness value in the same family carries more of it, and the ramp now peaks in the middle the way a hand-built one does.
+
+  Going solid costs the one property the alpha model was buying: over photography, muted text now sits at a fixed value instead of compositing with what is beneath it. That is acceptable here because secondary text never runs over imagery on this site — the photographic pages carry headings and captions only. **If that changes, this token is the first thing to re-examine.**
 
 ### Signal Discipline
 
@@ -137,7 +141,8 @@ Computed from the declared values and their resolved composites:
 | Pair | Ratio | Verdict |
 |------|-------|---------|
 | `ink-primary` on `ground-page` | **17.92:1** | ✓ AAA |
-| `ink-muted` on `ground-page` | **4.92:1** | ✓ AA normal · ✗ AAA |
+| `ink-muted` on `ground-page` | **4.90:1** | ✓ AA normal · ✗ AAA |
+| `ink-muted` on `raised` | **2.76:1** | ✗ **fails AA at any size** |
 | `signal-base` on `ground-page` | **4.12:1** | ✗ **fails AA for normal text** · passes AA Large |
 | `signal-base` on `recessed` | **4.21:1** | ✗ **fails AA for normal text** · passes AA Large |
 | `ink-primary` on `signal-base` *(as a fill)* | **4.35:1** | ✗ **fails AA for normal text** · passes AA Large |
@@ -150,7 +155,7 @@ Three consequences worth writing down:
 
   The alternative was considered and rejected: a lightened tint of the same hue would have cleared AA at body sizes and preserved the existing layout untouched. It was rejected because it introduces a second red. The one-signal discipline is the strongest property this system has; a second red erodes it permanently and invites a third, whereas the layout cost falls on a single page. **Do not add a tint of the signal hue to work around the size rule.**
 
-- **`ink-muted` has little margin.** At 4.92:1 it clears AA for normal text, but it is a 50% composite — any darkening of the ground, or the same overlay used on `raised`, pushes it under.
+- **`ink-muted` clears AA on the page ground and nowhere else.** At **4.90:1** on `ground-page` it passes for normal text, with 0.4 to spare. Going solid removes one of the two ways it used to fail — the value no longer moves when the ground beneath it darkens. The other remains: on `raised` (`#383C3E`) it measures **2.76:1** and fails at every size. **Muted ink belongs on the page ground and on `recessed` only.** Secondary text on a raised surface uses `ink-primary` at a lighter weight; there is no third ink, and lightening the muted value to cover both surfaces would flatten the distinction between primary and secondary text on the ground, where nearly all of it lives.
 
 - **`ink-primary` is `#F7F3F0`, a warm off-white — not pure `#FFFFFF`.** A previous revision of this file recorded it as `#FFFFFF` and flagged it as the one value worth reconsidering. That was a screenshot-sampling artefact and the flag was wrong: the site already avoids the harsh endpoint, and the warm cast is load-bearing for the temperature opposition described above. No change needed.
 
@@ -305,7 +310,7 @@ Partner cards stack flush with a shared 1px edge rather than sitting in a gapped
 ### Section Label
 
 ```
-- Text:     `ink-muted` rgba(247,243,240,0.50) → #7E7F7F, mono, uppercase, 12px, +0.08em
+- Text:     `ink-muted` #867D76, mono, uppercase, 12px, +0.08em
 - Pattern:  numbered — `01 · THE MISSION`
 - Rule:     3px `signal-base` (#E60012) tick, or a full-width hairline beneath
 ```
@@ -315,7 +320,8 @@ Partner cards stack flush with a shared 1px edge rather than sitting in a gapped
 ## Do's and Don'ts
 
 - **Do** keep `signal-base` under 5% of any page, doing one job: marking the thing of value.
-- **Don't** set the signal below 24px (or 18.66px bold) on any ground — it measures 3.2–3.6:1 and clears only AA Large.
+- **Don't** set the signal below 24px (or 18.66px bold) on any ground — it measures 4.1–4.4:1 and clears only AA Large.
+- **Don't** put `ink-muted` on `raised`; it measures 2.76:1 there. It is a page-ground and `recessed` value only.
 - **Do** make panels *darker* than their ground. Recessed, not floating.
 - **Don't** add a shadow to separate anything. Use the hairline.
 - **Do** set all apparatus in uppercase mono at `+0.14em`. It is the system's most identifiable property.
