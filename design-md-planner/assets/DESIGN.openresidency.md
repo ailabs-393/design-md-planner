@@ -2,42 +2,42 @@
 tokens:
   colors:
     ground:
-      page: "#181B1B"
-      recessed: "#141616"
-      raised: "#1D2121"
-    line:
-      hairline: "#3E4040"
+      page: "#060B0E"
     ink:
-      primary: "#FFFFFF"
-      muted: "#848482"
+      primary: "#F7F3F0"
     signal:
-      base: "#D32D26"
+      base: "#E60012"
+    alpha:
+      recessed: "rgba(0, 0, 0, 0.40)"
+      raised: "rgba(255, 255, 255, 0.20)"
+      hairline: "rgba(255, 255, 255, 0.18)"
+      hairline-strong: "rgba(255, 255, 255, 0.30)"
+      ink-muted: "rgba(247, 243, 240, 0.50)"
   typography:
     font-family:
-      grotesque: "'Neue Haas Grotesk', 'Helvetica Now', 'Archivo', -apple-system, sans-serif"
-      mono: "'IBM Plex Mono', 'JetBrains Mono', ui-monospace, monospace"
+      grotesque: "'Suisse BP Intl', 'Geist Sans', system-ui, sans-serif"
+      mono: "'CoFo Sans Mono', 'Geist Mono', ui-monospace, monospace"
     font-size:
-      label: "11px"
+      label: "12px"
       sm: "14px"
       base: "16px"
       lg: "18px"
-      xl: "24px"
-      2xl: "32px"
-      3xl: "48px"
-      4xl: "64px"
+      display-sm: "38.4px"
+      display: "64px"
+      display-lg: "83.2px"
     line-height:
-      tight: "1.1"
-      snug: "1.25"
+      display: "1.1"
+      snug: "1.56"
       normal: "1.5"
-      relaxed: "1.7"
+      relaxed: "1.63"
     font-weight:
+      light: "300"
       regular: "400"
-      bold: "700"
-      mono-medium: "500"
+      medium: "500"
     letter-spacing:
-      tight: "-0.02em"
+      display: "-0.025em"
       normal: "0"
-      label: "0.14em"
+      label: "0.08em"
   layout:
     max-width: "1200px"
     container-padding: "48px"
@@ -54,20 +54,26 @@ tokens:
   border:
     radius: "0"
     width: "1px"
-    color: "#3E4040"
+    color: "rgba(255, 255, 255, 0.18)"
   motion:
     duration-fast: "150ms"
     duration-normal: "300ms"
+    duration-slow: "500ms"
+    duration-reveal: "800ms"
     easing: "cubic-bezier(0.4, 0, 0.2, 1)"
+    easing-expo-out: "cubic-bezier(0.16, 1, 0.3, 1)"
 ---
 
 # Open Residency Design System
 
-> **Provenance.** Colours in this file were sampled directly from screen captures of
-> openresidency.com (2026-08-14), not transcribed from a spec. Where a value is
-> inferred rather than measured it is marked **[unverified]**. An earlier revision of
-> this document described a warm cream, serif-led, light-mode system with three shadow
-> levels; none of that appears on the live site and all of it has been removed.
+> **Provenance.** Every value in this file was read from openresidency.com's own
+> stylesheet and computed styles (2026-08-16), not transcribed from a spec and not
+> sampled from screenshots. An earlier revision described a warm cream, serif-led,
+> light-mode system with three shadow levels; none of that exists on the site. A
+> subsequent revision corrected the direction but carried screenshot-sampled colours,
+> which are post-colour-transform and were wrong by a measurable margin — the signal
+> read as `#D32D26` on screen where the stylesheet declares `#E60012`. Those are
+> now corrected at source.
 
 ## Overview
 
@@ -88,27 +94,37 @@ Open Residency is near-black, typographically severe, and almost entirely undeco
 
 ## Colors
 
-**Philosophy:** A near-black ground carrying a faint *cool* cast, with exactly one saturated colour in the entire system.
+**Philosophy:** A near-black ground carrying a faint *blue* cast, a *warm* ink set against it, and exactly one saturated colour in the entire system.
 
-The grounds sit at hue **197°** in OKLCH with chroma around `0.003–0.005` — barely tinted, but decisively not neutral grey, and importantly **not navy**. Blue-tinted darks (`slate-900`, `#0F172A` and relatives) are the most common failure mode in dark interfaces; this system avoids it by tinting toward cyan instead.
+The temperature opposition is the system's most interesting property and the easiest to lose. The ground `#060B0E` sits at hue **232°** — blue, not the cyan an earlier revision of this file claimed. Its chroma is `0.011`, roughly a quarter of `slate-900`'s, so it is nowhere near the navy-slop failure mode; but the direction of the tint is blue and this file previously had it wrong.
 
-The signal red sits at hue **28°**, almost exactly opposite the grounds on the hue wheel. That near-complementary relationship is why `#D32D26` reads as hot as it does here — the same red on a warm ground would be far quieter.
+Against that, the ink `#F7F3F0` is *warm*, at hue **60°**. Warm type on a cool ground is what makes the interface read as engineered rather than merely dark.
 
-### Palette
+The signal sits at hue **28°**, roughly opposite the ground. That near-complementary relationship is why `#E60012` reads as hot as it does here — the same red on a warm ground would be far quieter.
 
-| Role | Token | Hex | Usage |
-|------|-------|-----|-------|
-| **Page ground** | `ground-page` | `#181B1B` | The default page background |
-| **Recessed** | `ground-recessed` | `#141616` | Card and panel interiors — *darker* than the page, not lighter |
-| **Raised** | `ground-raised` | `#1D2121` | Rare lifted regions; the only surface above page level |
-| **Hairline** | `line-hairline` | `#3E4040` | Every border and rule in the system **[unverified — sampled from an antialiased edge, confirm against CSS]** |
-| **Ink** | `ink-primary` | `#FFFFFF` | Headings and body copy |
-| **Muted ink** | `ink-muted` | `#848482` | Metadata, secondary lines, disabled states |
-| **Signal** | `signal-base` | `#D32D26` | Offer values, the menu tick, section rules — nothing else |
+### Surfaces are alpha, not hexes
+
+The system has exactly **one** solid ground colour. Every other surface is an alpha composite over it, which is why no ramp of grey tokens exists:
+
+| Role | Declared | Resolves to | Usage |
+|------|----------|-------------|-------|
+| **Page ground** | `#060B0E` | — | The only solid ground in the system |
+| **Recessed** | `rgba(0,0,0,0.40)` | `#040708` | Card and panel interiors — *darker* than the page |
+| **Raised** | `rgba(255,255,255,0.20)` | `#383C3E` | The rare surface above page level |
+| **Hairline** | `rgba(255,255,255,0.18)` | `#333739` | Every border and rule, at 1px, radius 0 |
+| **Hairline strong** | `rgba(255,255,255,0.30)` | `#515456` | Emphasis rules |
+| **Ink** | `#F7F3F0` | — | Headings and body copy |
+| **Muted ink** | `rgba(247,243,240,0.50)` | `#7E7F7F` | Metadata, secondary lines — 20 occurrences |
+| **Signal** | `#E60012` | — | Offer values, the menu tick, section rules — nothing else |
+
+Two consequences of the alpha model worth knowing:
+
+- **Surfaces stay correct over imagery.** Several pages run photography behind content; an alpha card composites over whatever is beneath it, where a hardcoded hex would band.
+- **The muted ink composites to a flat grey.** `#7E7F7F` has chroma `0.001` — the warm ink and the cool ground cancel almost exactly. Every deliberate tint in the palette is undone at the one value used for secondary text. It is very likely unintended, and setting muted ink as a solid warm value instead of a 50% overlay would restore it.
 
 ### Signal Discipline
 
-`#D32D26` was measured identically at three unrelated locations: the menu tick mark, the rule beneath a section title, and every partner's offer value (`30% off`, `1 month of Pro free`). One exact value, three uses, one meaning — **this is the thing of value**.
+`#E60012` appears at three unrelated locations: the menu tick mark, the rule beneath a section title, and every partner's offer value (`30% off`, `1 month of Pro free`). One declared value, three uses, one meaning — **this is the thing of value**.
 
 It covers well under 5% of any page. That scarcity is the reason it works, and it is the single easiest property of this system to destroy: the moment the red appears on a heading, a hover state, and a chart series, it stops meaning anything.
 
@@ -116,27 +132,27 @@ It covers well under 5% of any page. That scarcity is the reason it works, and i
 
 ### Contrast & Accessibility
 
-Computed from the sampled values, not asserted:
+Computed from the declared values and their resolved composites:
 
 | Pair | Ratio | Verdict |
 |------|-------|---------|
-| `ink-primary` on `ground-page` | **17.33:1** | ✓ AAA |
-| `ink-muted` on `ground-page` | **4.63:1** | ✓ AA normal · ✗ AAA |
-| `signal-base` on `ground-page` | **3.44:1** | ✗ **fails AA for normal text** · passes AA Large |
-| `signal-base` on `ground-recessed` | **3.61:1** | ✗ **fails AA for normal text** · passes AA Large |
-| `signal-base` on `ground-raised` | **3.23:1** | ✗ **fails AA for normal text** · passes AA Large |
+| `ink-primary` on `ground-page` | **17.92:1** | ✓ AAA |
+| `ink-muted` on `ground-page` | **4.92:1** | ✓ AA normal · ✗ AAA |
+| `signal-base` on `ground-page` | **4.12:1** | ✗ **fails AA for normal text** · passes AA Large |
+| `signal-base` on `recessed` | **4.21:1** | ✗ **fails AA for normal text** · passes AA Large |
+| `ink-primary` on `signal-base` *(as a fill)* | **4.35:1** | ✗ **fails AA for normal text** · passes AA Large |
 
 Three consequences worth writing down:
 
-- **The signal fails AA at body sizes on every ground in this system.** At 3.2–3.6:1 it clears only the AA Large threshold (3:1), which applies to text at 24px or at 18.66px bold. The partner offer values on the live site — `30% off`, `1 month of Pro free` — are set well below that and therefore do not meet AA today. This is a real accessibility defect in the shipped site, not a documentation nit.
+- **The signal fails AA at body sizes, in both directions.** At 4.1–4.2:1 as text it clears only AA Large (3:1) — text at 24px, or 18.66px bold. The partner offer values on the live site (`30% off`, `1 month of Pro free`) are set well below that and do not meet AA today. The same is true in reverse: the signal is also used as a *fill* in two places, and ink on that fill measures 4.35:1, which fails for normal text too. This is a real accessibility defect in the shipped site, not a documentation nit.
 
-  **Resolution: the signal is restricted to large text.** `#D32D26` is kept at its exact sampled value, and anything wearing it is set at **24px, or 18.66px bold** — the AA Large threshold it does clear. Any text below that size uses `ink-primary` or `ink-muted` and earns its emphasis through weight, position, or an adjacent rule.
+  **Resolution: the signal is restricted to large text, in both roles.** `#E60012` is kept at its exact declared value, and anything wearing it — as text *or* on it as a fill — is set at **24px, or 18.66px bold**. Any text below that size uses `ink-primary` or `ink-muted` and earns its emphasis through weight, position, or an adjacent rule.
 
-  The alternative was considered and rejected: a lightened tint of the same hue, `#D75A4D` — `oklch(0.624 0.160 28.3)` — measures 4.51:1 on the page ground and 4.72:1 on recessed, and would have preserved the existing layout untouched. It was rejected because it introduces a second red. The one-signal discipline is the strongest property this system has; a second red erodes it permanently and invites a third, whereas the layout cost falls on a single page. **Do not reintroduce `#D75A4D` or any other tint of the signal hue.**
+  The alternative was considered and rejected: a lightened tint of the same hue would have cleared AA at body sizes and preserved the existing layout untouched. It was rejected because it introduces a second red. The one-signal discipline is the strongest property this system has; a second red erodes it permanently and invites a third, whereas the layout cost falls on a single page. **Do not add a tint of the signal hue to work around the size rule.**
 
-- **`ink-muted` has no margin either.** At 4.63:1 it passes AA for normal text by 0.13. Any future darkening of the muted grey, or any use of it on `ground-raised`, drops it below the line.
+- **`ink-muted` has little margin.** At 4.92:1 it clears AA for normal text, but it is a 50% composite — any darkening of the ground, or the same overlay used on `raised`, pushes it under.
 
-- **`ink-primary` is pure `#FFFFFF`.** This is what the site actually ships, and it is recorded here as measured. It is also the one value in this palette worth reconsidering: pure white on near-black produces halation at body sizes, and dropping to roughly `#F2F4F4` would reduce eye strain across long reading passages at no perceptible loss of contrast. Flagged, not changed.
+- **`ink-primary` is `#F7F3F0`, a warm off-white — not pure `#FFFFFF`.** A previous revision of this file recorded it as `#FFFFFF` and flagged it as the one value worth reconsidering. That was a screenshot-sampling artefact and the flag was wrong: the site already avoids the harsh endpoint, and the warm cast is load-bearing for the temperature opposition described above. No change needed.
 
 ---
 
@@ -144,38 +160,42 @@ Three consequences worth writing down:
 
 ### Typeface Pairing
 
-**Grotesque (voice) — a neutral grotesque with real character [unverified]**
-- Classification: Neo-grotesque sans
+**Grotesque (voice) — Suisse Int'l**, loaded as `Suisse BP Intl`
+- Foundry: Swiss Typefaces · commercial
+- Classification: Swiss neo-grotesque
 - Usage: Display headlines, body copy, everything that talks
-- Rationale: The site's display face is a tightly-set neo-grotesque with a high x-height and near-vertical terminals — the Neue Haas Grotesk / Helvetica Now family, or a close relative. **The exact face has not been confirmed from the site's CSS; it was identified visually from screen captures.** `Archivo` is the closest open-licensed substitute and is listed as the fallback.
+- Weights loaded: 100–600 with italics. Weights *used*: **300, 400, 500** — six loaded, three used, which is worth pruning at the font-loading layer.
+- Open substitute: **Geist Sans** (OFL), drawn in the same neo-grotesque lineage. Listed as the fallback for any context where the commercial licence does not reach — notably PDF, which needs embedding rights rather than a web licence.
 
-**Monospace (apparatus) — mono, uppercase, widely tracked**
-- Classification: Monospace
+**Monospace (apparatus) — CoFo Sans Mono**, loaded as `cofo-sans-mono-variable`
+- Foundry: Contrast Foundry · commercial · variable, 400–900
 - Usage: Navigation, section numbers, metadata labels, codes
-- Rationale: This is the system's most recognisable move. `PODCASTS`, `AI ONBOARD`, `01 · THE MISSION`, `PREV.`, `USE CODE OPENRESIDENCY` are all set in uppercase mono at roughly 11px with heavy tracking. It separates apparatus from voice by *classification* rather than by size alone, which is why the hierarchy survives at small sizes.
+- Rationale: This is the system's most recognisable move, and the numbers prove it — uppercase mono at 12px with `+0.08em` tracking is the single most-used style on the site, appearing in **2,450** places, an order of magnitude beyond anything else. `PODCASTS`, `AI ONBOARD`, `01 · THE MISSION`, `PREV.`, `USE CODE OPENRESIDENCY` are all this one style. It separates apparatus from voice by *classification* rather than by size, which is why the hierarchy survives at 12px.
+- Open substitute: **Geist Mono** (OFL), the purpose-built sibling to Geist Sans, so the pairing stays harmonious if both are swapped together.
 
 There is **no serif anywhere in this system.** An earlier revision of this document specified Crimson Text for display and body; that is not what the site uses.
 
 ### Type Scale
 
-**[unverified]** — sizes below are estimated from screen captures at known viewport width and have not been read from the site's CSS. Treat as approximate until confirmed.
+Read from computed styles at desktop width. Display sizes are fluid, so the values below are the resolved desktop end of the range.
 
-| Size | px | Line Height | Tracking | Usage |
-|------|----|-------------|----------|-------|
-| **Display XL** | 64 | 1.1 | −0.02em | Page titles (`About`, `Partners`) |
-| **Display L** | 48 | 1.1 | −0.02em | Section openers |
-| **Display** | 32 | 1.25 | −0.02em | Statement copy, partner names |
-| **Heading** | 24 | 1.25 | −0.02em | Subheadings |
-| **Large** | 18 | 1.5 | 0 | Lead paragraphs |
-| **Base** | 16 | 1.5 | 0 | Body copy |
-| **Small** | 14 | 1.7 | 0 | Secondary copy, descriptions |
-| **Label** | 11 | 1.3 | **+0.14em** | Uppercase mono apparatus |
+| Size | px | Weight | Line Height | Tracking | Usage |
+|------|----|--------|-------------|----------|-------|
+| **Display XL** | 83.2 | 500 | 1.1 | −0.025em | Hero statements |
+| **Display L** | 64 | 500 | 1.1 | −0.025em | Page titles (`About`, `Partners`) |
+| **Display** | 38.4 | 500 / 300 | 1.0 | −0.025em | Section openers, search |
+| **Heading** | 18 | 500 | 1.56 | −0.025em | Subheadings |
+| **Base** | 16 | 400 | 1.5 | 0 | Body copy |
+| **Small** | 14 | 400 | normal | 0 | Secondary copy (mono, non-caps) |
+| **Label** | 12 | 400 | 1.63 | **+0.08em** | Uppercase mono apparatus |
+
+The tracking is the notable finding: **−0.025em at every display size**, not tuned per step. That consistency is a deliberate rule, and it is the single easiest thing to get wrong when rebuilding this system by eye.
 
 ### Weight Strategy
 
-Three weights total: **grotesque 400 and 700, mono 500.**
+Three weights in use: **Suisse 300, 400, 500.** No bold — 500 is the heaviest weight the site sets, which is why the display copy reads as authoritative rather than loud.
 
-The gap between 400 and 700 is wide enough to read as a decision. The previous revision of this file declared five weights (300/400/500/600/700), which is the signature of a scale nobody pruned — intermediate weights get chosen by accident and the hierarchy blurs.
+The previous revision of this file declared five weights (300/400/500/600/700) including a 700 the site never uses. Six faces are loaded and three are used; trimming the load would be a straightforward performance win.
 
 Tracking varies with size: negative above 24px, zero at body sizes, strongly positive on uppercase labels. Uppercase at 11px is unreadable without `+0.14em`.
 
@@ -226,8 +246,8 @@ Whitespace here is *negative space in a dark field*, which behaves differently f
 
 Depth is conveyed by two devices only:
 
-1. **The 1px hairline** (`#3E4040`) — every card, every section rule, every separation
-2. **A tonal step** — `ground-recessed` (`#141616`) sits *beneath* the page ground rather than above it, so panels read as inset rather than floating
+1. **The 1px hairline** (`rgba(255,255,255,0.18)`, resolving to `#333739`) — every card, every section rule, every separation
+2. **A tonal step** — `recessed` (black at 40%, resolving to `#040708`) sits *beneath* the page ground rather than above it, so panels read as inset rather than floating
 
 The inversion is worth noting explicitly, because it is counter to the usual convention: on this site a card is **darker** than the page it sits on. Lifting a panel with a lighter fill would break the register.
 
@@ -237,7 +257,9 @@ A previous revision of this document specified three shadow levels (`0 2px 8px`,
 
 ## Shapes
 
-**All corners are sharp (0 radius), without exception.**
+**All corners are sharp (0 radius), without exception.** Confirmed rather than assumed: a sweep of every element on the page returns **zero** with a non-zero border-radius.
+
+Motion is present but restrained: `150ms` dominates (36 uses) on `cubic-bezier(0.4, 0, 0.2, 1)`, with `300ms` for larger state changes and `500–800ms` reveals on an expo-out curve, `cubic-bezier(0.16, 1, 0.3, 1)`. Nothing decorative animates — no scroll-triggered fades, no parallax. Speed is the aesthetic.
 
 Borders are 1px solid `line-hairline` in every case. Cards are plain bordered rectangles; buttons are bordered rectangles; inputs are bordered rectangles. The `REACH OUT` control on the About page is a full-width bordered rectangle with a trailing arrow and no fill at all.
 
@@ -250,8 +272,8 @@ Borders are 1px solid `line-hairline` in every case. Cards are plain bordered re
 **Primary Action** *(as observed on the About page)*
 ```
 - Background: transparent
-- Border:     1px solid `line-hairline` (#3E4040)
-- Text:       `ink-primary` (#FFFFFF), mono, uppercase, +0.14em
+- Border:     1px solid `hairline` rgba(255,255,255,0.18)
+- Text:       `ink-primary` (#F7F3F0), mono, uppercase, +0.08em
 - Padding:    24px 32px
 - Affordance: trailing → arrow, right-aligned
 - Radius:     0
@@ -261,7 +283,7 @@ The primary action is **outlined, not filled.** No filled button appears anywher
 
 **Signal Link** *(offer values on the Partners page)*
 ```
-- Text:  `signal-base` (#D32D26), grotesque, 400
+- Text:  `signal-base` (#E60012), grotesque, 400
 - Size:  24px, or 18.66px bold — below that the signal fails AA on every ground
 - Never underlined; the colour is the affordance
 ```
@@ -271,7 +293,7 @@ As shipped, the Partners page sets these well below that threshold and does not 
 ### Cards
 
 ```
-- Background: `ground-recessed` (#141616) — darker than the page
+- Background: `recessed` rgba(0,0,0,0.40) → #040708 — darker than the page
 - Border:     1px solid `line-hairline`
 - Padding:    32px
 - Radius:     0
@@ -283,9 +305,9 @@ Partner cards stack flush with a shared 1px edge rather than sitting in a gapped
 ### Section Label
 
 ```
-- Text:     `ink-muted` (#848482), mono, uppercase, 11px, +0.14em
+- Text:     `ink-muted` rgba(247,243,240,0.50) → #7E7F7F, mono, uppercase, 12px, +0.08em
 - Pattern:  numbered — `01 · THE MISSION`
-- Rule:     3px `signal-base` tick, or a full-width hairline beneath
+- Rule:     3px `signal-base` (#E60012) tick, or a full-width hairline beneath
 ```
 
 ---
@@ -299,4 +321,4 @@ Partner cards stack flush with a shared 1px edge rather than sitting in a gapped
 - **Do** set all apparatus in uppercase mono at `+0.14em`. It is the system's most identifiable property.
 - **Don't** introduce a serif. There isn't one on the site, and adding one changes the register entirely.
 - **Don't** add a second accent, a hover state in a new hue, or a lightened tint of the signal to get around the contrast floor. The size rule is the remedy, not a second red.
-- **Do** confirm the display typeface and the type scale against the site's CSS before treating either as settled — both are marked unverified above.
+- **Do** re-read the stylesheet before trusting any colour in this file. Every value here came from computed styles on 2026-08-16; screenshot sampling was tried first and was wrong by a measurable margin on all three of signal, ink, and ground.
